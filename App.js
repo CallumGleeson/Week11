@@ -88,6 +88,7 @@ export default function App() {
   //   confirmDelete(item) instead of handleDelete(item.id).
   const confirmDelete = (item) => {
     // TODO 5: YOUR CODE HERE
+      confirmAction(`Delete "${item.title}"?`, () => handleDelete(item.id));
   };
 
   // ---------- Screen ----------
@@ -121,7 +122,7 @@ export default function App() {
               // TODO 4: Pass the delete function to the row:
               //   onDelete={() => handleDelete(item.id)}
               // (In TODO 5 you will change this to confirmDelete(item).)
-              onDelete={() => handleDelete(item.id)}
+              onDelete={() => confirmDelete(item)}
             />
           )}
           ListEmptyComponent={<Text style={styles.empty}>No todos yet</Text>}
