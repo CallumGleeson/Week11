@@ -69,13 +69,13 @@ export default function App() {
   // TODO 6 (do this last): Replace loadTodos() with a faster update that
   //   removes the todo from state without reading Firestore again:
   //     setTodos((current) => current.filter((todo) => todo.id !== id));
-  const handleDelete = async (id) => {
+   const handleDelete = async (id) => {
     try {
       // TODO 3a: YOUR CODE HERE
-        setTodos((current) => current.filter((todo) => todo.id !== id));
+      await deleteTodo(id);
 
       // TODO 3b (later replaced by TODO 6): YOUR CODE HERE
-        await loadTodos();
+      setTodos((current) => current.filter((todo) => todo.id !== id));
     } catch (error) {
       Alert.alert("Error", "Could not delete todo: " + error.message);
     }
