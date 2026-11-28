@@ -16,6 +16,9 @@ export default function TodoItem({ title, completed, onDelete }) {
           - Inside it, show <Text style={styles.deleteText}>Delete</Text>
           The styles deleteButton and deleteText are already provided below.
       */}
+            <TouchableOpacity style={styles.deleteButton} onPress={onDelete}>
+        <Text style={styles.deleteText}>Delete</Text>
+      </TouchableOpacity>
     </View>
   );
 }
