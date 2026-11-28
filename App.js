@@ -72,8 +72,10 @@ export default function App() {
   const handleDelete = async (id) => {
     try {
       // TODO 3a: YOUR CODE HERE
+        await deleteTodo(id);
 
       // TODO 3b (later replaced by TODO 6): YOUR CODE HERE
+        await loadTodos();
     } catch (error) {
       Alert.alert("Error", "Could not delete todo: " + error.message);
     }
